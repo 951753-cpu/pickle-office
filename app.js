@@ -46,8 +46,8 @@
   };
 
   const DEFAULT_POS = {
-    pibbi: { x: 28, y: 84 },
-    baebae: { x: 60, y: 84 }
+    pibbi: { x: 28, y: 88 },
+    baebae: { x: 57, y: 88 }
   };
 
   const STATUS_FLOW = ['todo', 'doing', 'done'];
