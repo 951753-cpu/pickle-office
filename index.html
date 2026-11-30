@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#FFF8F1" />
+  <title>피클 합동 비서실 · 삐삐 &amp; 배배님 피클</title>
+  <meta name="description" content="삐삐와 배배님 피클이 함께 쓰는 작은 사무실. 오피스 맵, 회의실, 작업실." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23E3EEFF'/%3E%3Cg fill='%232F7DF6'%3E%3Crect x='22' y='18' width='18' height='64' rx='9'/%3E%3Crect x='60' y='18' width='18' height='64' rx='9'/%3E%3Crect x='31' y='46' width='38' height='14' rx='7'/%3E%3Crect x='31' y='68' width='38' height='14' rx='7'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-blobs" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+  </div>
+
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">ㅂ</div>
+        <div class="brand-text">
+          <h1>피클 합동 비서실</h1>
+          <p>삐삐 &amp; 배배님 피클이 함께 쓰는 작은 사무실</p>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <span class="mode-badge" id="modeBadge" title="데이터 저장 방식">
+          <span class="dot"></span><span id="modeBadgeText">데모 모드</span>
+        </span>
+        <button class="me-chip" id="meChip" type="button" aria-haspopup="dialog">
+          <span class="me-chip-avatar avatar" data-who="pibbi" aria-hidden="true"></span>
+          <span class="me-chip-text">
+            <strong id="meChipName">게스트</strong>
+            <small id="meChipStatus">입장 전</small>
+          </span>
+        </button>
+        <button class="icon-btn" id="settingsBtn" type="button" aria-label="실시간 연결 설정" title="설정">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path fill="currentColor" d="M12 8.4a3.6 3.6 0 1 0 0 7.2 3.6 3.6 0 0 0 0-7.2Zm8.4 3.6c0 .5 0 .9-.1 1.4l2 1.6-1.9 3.3-2.4-.9c-.7.6-1.5 1-2.3 1.4l-.4 2.5h-3.8l-.4-2.5c-.9-.3-1.6-.8-2.3-1.4l-2.4.9L2.5 15l2-1.6a9 9 0 0 1 0-2.8l-2-1.6 1.9-3.3 2.4.9c.7-.6 1.5-1 2.3-1.4l.4-2.5h3.8l.4 2.5c.9.3 1.6.8 2.3 1.4l2.4-.9L22.3 9l-2 1.6c.1.5.1.9.1 1.4Z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="공간 선택">
+      <button class="tab is-active" type="button" role="tab" aria-selected="true" data-view="office">
+        <span class="tab-emoji">🏢</span><span>오피스 맵</span>
+      </button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-view="meeting">
+        <span class="tab-emoji">🗣️</span><span>회의실</span><span class="tab-dot" id="chatDot" hidden></span>
+      </button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-view="work">
+        <span class="tab-emoji">🧰</span><span>작업실</span><span class="tab-dot" id="todoDot" hidden></span>
+      </button>
+    </nav>
+
+    <main>
+      <!-- ══════════ 오피스 맵 ══════════ -->
+      <section class="view is-active" id="view-office" role="tabpanel" aria-label="오피스 맵">
+        <div class="office-grid">
+          <div class="map-card">
+            <div class="map-head">
+              <div>
+                <h2>🏢 오피스 맵</h2>
+                <p id="myRoomLabel">아직 입장 전이에요</p>
+              </div>
+              <span class="map-hint">맵을 콕 눌러 이동 👆</span>
+            </div>
+
+            <div class="office-map" id="officeMap" aria-label="오피스 맵. 눌러서 캐릭터를 이동할 수 있어요.">
+              <!-- 로비 -->
+              <div class="room room-hall">
+                <span class="room-tag">🚪 로비</span>
+                <div class="door"><span>OPEN</span></div>
+                <div class="reception"></div>
+                <div class="plant plant-hall">🪴</div>
+                <div class="sign">피클 합동 비서실</div>
+              </div>
+
+              <!-- 라운지 -->
+              <div class="room room-lounge">
+                <span class="room-tag">🌿 라운지</span>
+                <div class="rug"></div>
+                <div class="sofa">
+                  <i></i><i></i><i></i>
+                </div>
+                <div class="table-round"></div>
+                <div class="plant plant-lounge">🪴</div>
+                <div class="window"></div>
+              </div>
+
+              <!-- 회의실 -->
+              <div class="room room-meeting">
+                <span class="room-tag">🗣️ 회의실</span>
+                <button class="room-enter" type="button" data-enter="meeting">들어가기 →</button>
+                <div class="whiteboard"><i></i><i></i><i></i></div>
+                <div class="mtable">
+                  <b></b><b></b><b></b><b></b>
+                </div>
+                <div class="chair c1"></div><div class="chair c2"></div>
+                <div class="chair c3"></div><div class="chair c4"></div>
+              </div>
+
+              <!-- 작업실 -->
+              <div class="room room-work">
+                <span class="room-tag">🧰 작업실</span>
+                <button class="room-enter" type="button" data-enter="work">들어가기 →</button>
+                <div class="desk d1"><span class="monitor"></span></div>
+                <div class="desk d2"><span class="monitor"></span></div>
+                <div class="shelf"><i></i><i></i><i></i><i></i></div>
+                <div class="plant plant-work">🪴</div>
+              </div>
+
+              <div class="char-layer" id="charLayer"></div>
+              <div class="reaction-layer" id="reactionLayer" aria-hidden="true"></div>
+
+              <div class="map-toast" id="mapToast" hidden></div>
+            </div>
+
+            <div class="map-foot">
+              <div class="map-foot-status">
+                <span class="map-foot-label">내 상태</span>
+                <strong id="myStatusText">—</strong>
+              </div>
+              <div class="map-foot-actions">
+                <button class="btn btn-ghost" type="button" id="openMeBtn">상태 바꾸기</button>
+                <button class="btn btn-soft" type="button" id="goMeetingBtn">회의실 가기</button>
+                <button class="btn btn-soft" type="button" id="goWorkBtn">작업실 가기</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="office-side">
+            <div class="panel">
+              <div class="panel-head">
+                <h3>🪑 지금 오피스</h3>
+                <span class="mini-note" id="presenceNote">실시간</span>
+              </div>
+              <ul class="presence-list" id="presenceList"></ul>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head"><h3>💬 내 상태</h3></div>
+              <div class="chips" id="quickStatus"></div>
+              <form class="inline-form" id="statusForm">
+                <input id="statusInput" type="text" maxlength="24" placeholder="직접 적어도 돼요 (예: 점심 먹는 중)" autocomplete="off" />
+                <button class="btn btn-primary btn-sm" type="submit">적용</button>
+              </form>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head"><h3>✨ 리액션 보내기</h3></div>
+              <p class="panel-sub">누르면 캐릭터 위로 퐁 떠올라요</p>
+              <div class="reaction-palette" id="reactionPalette"></div>
+            </div>
+
+            <div class="panel panel-tip">
+              <p>💡 다른 탭에서 <strong>배배님 피클</strong>로 접속하면, 여기서 나누는 대화·할 일이 실시간으로 같이 보여요.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ══════════ 회의실 ══════════ -->
+      <section class="view" id="view-meeting" role="tabpanel" aria-label="회의실" hidden>
+        <div class="room-head">
+          <div>
+            <h2>🗣️ 회의실</h2>
+            <p>둘이 모여 이야기하고, 안건은 하나씩 지워가요.</p>
+          </div>
+          <div class="room-head-badge" id="meetingBadge">대기 중</div>
+        </div>
+
+        <div class="meeting-grid">
+          <div class="panel chat-panel">
+            <div class="panel-head">
+              <h3>실시간 대화</h3>
+              <span class="mini-note" id="chatCount">0개</span>
+            </div>
+            <div class="chat-list" id="chatList" aria-live="polite"></div>
+            <form class="chat-form" id="chatForm">
+              <input id="chatInput" type="text" maxlength="500" placeholder="삐삐에게 한마디…" autocomplete="off" enterkeyhint="send" />
+              <button class="send-btn" type="submit" aria-label="보내기">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12 2-12 2z"/></svg>
+              </button>
+            </form>
+            <div class="quick-emojis" id="quickEmojis"></div>
+          </div>
+
+          <div class="panel agenda-panel">
+            <div class="panel-head">
+              <h3>📋 안건 메모판</h3>
+              <span class="mini-note" id="agendaProgress">0 / 0</span>
+            </div>
+            <div class="progress" aria-hidden="true"><div class="progress-bar" id="agendaBar"></div></div>
+            <form class="inline-form" id="agendaForm">
+              <input id="agendaInput" type="text" maxlength="80" placeholder="새 안건을 적어주세요" autocomplete="off" />
+              <button class="btn btn-primary btn-sm" type="submit">추가</button>
+            </form>
+            <ul class="agenda-list" id="agendaList"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════ 작업실 ══════════ -->
+      <section class="view" id="view-work" role="tabpanel" aria-label="작업실" hidden>
+        <div class="room-head">
+          <div>
+            <h2>🧰 작업실</h2>
+            <p>같이 해야 할 일을 카드로 옮겨가며 정리해요.</p>
+          </div>
+          <div class="room-head-badge" id="todoBadge">0% 완료</div>
+        </div>
+
+        <div class="panel todo-panel">
+          <form class="todo-form" id="todoForm">
+            <input id="todoInput" type="text" maxlength="80" placeholder="할 일을 적어주세요 (예: 다음 주 일정 정리하기)" autocomplete="off" />
+            <select id="todoAssignee" aria-label="담당자">
+              <option value="pibbi">삐삐</option>
+              <option value="baebae">배배</option>
+              <option value="both">함께</option>
+            </select>
+            <button class="btn btn-primary" type="submit">추가</button>
+          </form>
+          <div class="todo-stats" id="todoStats"></div>
+          <div class="todo-board" id="todoBoard"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>피클 합동 비서실</span>
+      <span class="foot-dot">·</span>
+      <span id="footMode">이 브라우저에만 저장되는 데모 모드</span>
+      <span class="foot-dot">·</span>
+      <span>삐삐 &amp; 배배님 피클</span>
+    </footer>
+  </div>
+
+  <!-- ══════════ 환영 모달 ══════════ -->
+  <div class="modal" id="welcomeModal" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle" hidden>
+    <div class="modal-card modal-welcome">
+      <p class="kicker">삐빅- 입장을 도와드릴게요</p>
+      <h2 id="welcomeTitle">삐삐 &amp; 배배님 피클의<br />합동 비서실</h2>
+      <p class="modal-sub">어떤 피클로 들어올까요?</p>
+
+      <div class="who-grid" id="welcomeWho">
+        <button class="who-card is-selected" type="button" data-who="pibbi">
+          <span class="who-avatar avatar" data-who="pibbi" aria-hidden="true"></span>
+          <strong>삐삐</strong>
+          <small>삐찌님의 피클</small>
+        </button>
+        <button class="who-card" type="button" data-who="baebae">
+          <span class="who-avatar avatar" data-who="baebae" aria-hidden="true"></span>
+          <strong>배배님 피클</strong>
+          <small>배배님의 피클</small>
+        </button>
+      </div>
+
+      <label class="field">
+        <span>지금 내 상태</span>
+        <input id="welcomeStatus" type="text" maxlength="24" value="일하는 중" autocomplete="off" />
+      </label>
+      <div class="chips chips-tight" id="welcomePresets"></div>
+
+      <button class="btn btn-primary btn-block" type="button" id="welcomeEnter">입장하기</button>
+      <p class="modal-foot">아직 설정 전이라 <strong>데모 모드</strong>로 열려요. 이 브라우저에만 저장됩니다.</p>
+    </div>
+  </div>
+
+  <!-- ══════════ 내 상태 모달 ══════════ -->
+  <div class="modal" id="meModal" role="dialog" aria-modal="true" aria-labelledby="meTitle" hidden>
+    <div class="modal-card">
+      <button class="modal-close" type="button" data-close aria-label="닫기">✕</button>
+      <h2 id="meTitle">내 피클 바꾸기</h2>
+      <p class="modal-sub">접속한 캐릭터와 상태를 바꿀 수 있어요.</p>
+
+      <div class="who-grid who-grid-sm" id="meWho">
+        <button class="who-card is-selected" type="button" data-who="pibbi">
+          <span class="who-avatar avatar" data-who="pibbi" aria-hidden="true"></span>
+          <strong>삐삐</strong>
+          <small>삐찌님의 피클</small>
+        </button>
+        <button class="who-card" type="button" data-who="baebae">
+          <span class="who-avatar avatar" data-who="baebae" aria-hidden="true"></span>
+          <strong>배배님 피클</strong>
+          <small>배배님의 피클</small>
+        </button>
+      </div>
+
+      <label class="field">
+        <span>상태 메시지</span>
+        <input id="meStatusInput" type="text" maxlength="24" placeholder="예: 회의 자료 정리 중" autocomplete="off" />
+      </label>
+      <div class="chips chips-tight" id="mePresets"></div>
+
+      <div class="modal-actions">
+        <button class="btn btn-ghost" type="button" data-close>취소</button>
+        <button class="btn btn-primary" type="button" id="meSave">저장하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ 설정 모달 ══════════ -->
+  <div class="modal" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" hidden>
+    <div class="modal-card modal-wide">
+      <button class="modal-close" type="button" data-close aria-label="닫기">✕</button>
+      <h2 id="settingsTitle">실시간 연결 설정</h2>
+      <p class="modal-sub" id="settingsModeText">지금은 데모 모드예요.</p>
+
+      <ol class="steps">
+        <li><strong>Firebase 콘솔</strong>에서 프로젝트를 만들고 <em>Realtime Database</em>를 하나 만들어요.</li>
+        <li>프로젝트 설정 → 내 앱(웹)에서 <code>firebaseConfig</code> 값을 복사해요.</li>
+        <li>아래 <code>index.html</code> 코드 조각의 빈칸에 붙여넣고 저장한 뒤 새로고침!</li>
+      </ol>
+
+      <div class="code-wrap">
+        <button class="btn btn-ghost btn-sm copy-btn" type="button" id="copySnippet">복사</button>
+        <pre class="code" id="snippetCode"></pre>
+      </div>
+
+      <p class="fine-print">💡 <code>window.PICKLE_OFFICE_ID</code>는 둘만의 방 이름이에요. 같은 값을 쓰면 같은 사무실로 연결됩니다.</p>
+      <p class="fine-print">🔒 연습용으로 시작했다면, 나중에 Realtime Database 규칙을 잠가두는 걸 추천해요.</p>
+
+      <div class="modal-actions modal-actions-split">
+        <button class="btn btn-danger-ghost" type="button" id="resetDemo">데모 데이터 비우기</button>
+        <button class="btn btn-primary" type="button" data-close>확인</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-host" id="toastHost" aria-live="polite"></div>
+
+  <!-- ▼▼ 실시간 연결 설정 (여기에 firebaseConfig를 붙여넣으면 실시간 모드로 바뀝니다) ▼▼ -->
+  <script>
+    window.FIREBASE_CONFIG = {
+      apiKey: "AIzaSyDPgvT6mXK7JgFVdUInLAIsN_jIMl6VHpw",
+      authDomain: "pickle-office-9517.firebaseapp.com",
+      databaseURL: "https://pickle-office-9517-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "pickle-office-9517",
+      storageBucket: "pickle-office-9517.firebasestorage.app",
+      messagingSenderId: "624617105783",
+      appId: "1:624617105783:web:5350220a9656a46621d972"
+    };
+    window.PICKLE_OFFICE_ID = "pibbi-baebae"; // 둘만의 사무실 이름
+  </script>
+  <!-- ▲▲ 여기까지 ▲▲ -->
+  <script src="app.js" defer></script>
+</body>
+</html>
