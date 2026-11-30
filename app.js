@@ -367,6 +367,7 @@
     welcomeStatus: $('#welcomeStatus'),
     welcomePresets: $('#welcomePresets'),
     welcomeEnter: $('#welcomeEnter'),
+    welcomeModeNote: $('#welcomeModeNote'),
 
     meModal: $('#meModal'),
     meWho: $('#meWho'),
@@ -970,20 +971,24 @@
   }
 
   function buildSnippet() {
-    return [
-      '<script>',
-      '  window.FIREBASE_CONFIG = {',
-      '    apiKey: "AIza…",',
-      '    authDomain: "my-app.firebaseapp.com",',
-      '    databaseURL: "https://my-app-default-rtdb.firebaseio.com",',
-      '    projectId: "my-app",',
-      '    storageBucket: "my-app.appspot.com",',
-      '    messagingSenderId: "000000000000",',
-      '    appId: "1:000000000000:web:abcdef"',
-      '  };',
-      `  window.PICKLE_OFFICE_ID = "${officeId}";`,
-      '</scr' + 'ipt>'
-    ].join('\n');
+    const cfg =
+      window.FIREBASE_CONFIG && typeof window.FIREBASE_CONFIG === 'object' && window.FIREBASE_CONFIG.databaseURL
+        ? window.FIREBASE_CONFIG
+        : null;
+
+    const configLine = cfg
+      ? `  window.FIREBASE_CONFIG = ${JSON.stringify(cfg, null, 2).replace(/\n/g, '\n  ')};`
+      : [
+          '  window.FIREBASE_CONFIG = {',
+          '    apiKey: "AIza…",',
+          '    authDomain: "my-app.firebaseapp.com",',
+          '    databaseURL: "https://my-app-default-rtdb.firebaseio.com",',
+          '    projectId: "my-app",',
+          '    appId: "1:000000000000:web:abcdef"',
+          '  };'
+        ].join('\n');
+
+    return ['<script>', configLine, `  window.PICKLE_OFFICE_ID = "${officeId}";`, '</scr' + 'ipt>'].join('\n');
   }
 
   function openSettings() {
@@ -1008,6 +1013,11 @@
     el.footMode.textContent = live
       ? 'Firebase Realtime Database 실시간 연결'
       : '이 브라우저에만 저장되는 데모 모드';
+    if (el.welcomeModeNote) {
+      el.welcomeModeNote.innerHTML = live
+        ? '<strong>실시간 연결</strong> 중이에요. 배배님 피클과 같은 사무실을 함께 봐요.'
+        : '아직 설정 전이라 <strong>데모 모드</strong>로 열려요. 이 브라우저에만 저장됩니다.';
+    }
   }
 
   /* ─────────────────────────────────────────────
