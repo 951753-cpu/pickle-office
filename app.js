@@ -382,7 +382,8 @@
     resetDemo: $('#resetDemo'),
 
     toastHost: $('#toastHost'),
-    footMode: $('#footMode')
+    footMode: $('#footMode'),
+    tipText: $('#tipText')
   };
 
   /* ─────────────────────────────────────────────
@@ -513,6 +514,12 @@
     }
     el.meChipName.textContent = CHARACTERS[state.me.id].name;
     el.meChipStatus.textContent = state.me.status || '일하는 중';
+
+    const other = state.me.id === 'pibbi' ? '배배님 피클' : '삐삐';
+    el.chatInput.placeholder = `${other === '삐삐' ? '삐삐' : '배배'}에게 한마디…`;
+    if (el.tipText) {
+      el.tipText.textContent = `💡 다른 탭에서 ${other}${roParticle(other)} 접속하면, 여기서 나누는 대화·할 일이 실시간으로 같이 보여요.`;
+    }
     const avatar = $('.me-chip-avatar', el.meChip);
     avatar.dataset.who = state.me.id;
     avatar.innerHTML = charSVG(state.me.id);
