@@ -612,7 +612,7 @@ main {
   position: absolute;
   top: 7px;
   left: 8px;
-  z-index: 8;
+  z-index: 3;
   display: inline-flex;
   align-items: center;
   gap: 3px;
