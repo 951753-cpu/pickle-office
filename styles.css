@@ -612,7 +612,7 @@ main {
   position: absolute;
   top: 7px;
   left: 8px;
-  z-index: 3;
+  z-index: 8;
   display: inline-flex;
   align-items: center;
   gap: 3px;
@@ -638,7 +638,7 @@ main {
   position: absolute;
   top: 7px;
   right: 7px;
-  z-index: 4;
+  z-index: 9;
   padding: 4px 9px;
   border-radius: 999px;
   border: 1px solid rgba(0, 0, 0, 0.06);
@@ -1006,6 +1006,13 @@ main {
   inset: 0;
   pointer-events: none;
   z-index: 6;
+}
+
+.reaction-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
 }
 
 .char {
